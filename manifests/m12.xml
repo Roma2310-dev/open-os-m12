@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <!-- Device trees for the Samsung Galaxy M12 (LineageOS 21, Android 14).
+       Vendor blobs are fetched at build time from their original source
+       and are not redistributed in this repository. -->
+  <remote name="galaxym12development"
+          fetch="https://github.com/galaxym12development" />
+
+  <project path="device/samsung/m12"
+           name="android_device_samsung_m12"
+           remote="galaxym12development"
+           revision="lineage-21"
+           clone-depth="1" />
+  <project path="device/samsung/m12-common"
+           name="android_device_samsung_m12-common"
+           remote="galaxym12development"
+           revision="lineage-21"
+           clone-depth="1" />
+
+  <!-- Dependencies declared in m12-common/lineage.dependencies -->
+  <project path="device/samsung_slsi/sepolicy"
+           name="LineageOS/android_device_samsung_slsi_sepolicy"
+           revision="lineage-21"
+           clone-depth="1" />
+  <project path="hardware/samsung"
+           name="LineageOS/android_hardware_samsung"
+           revision="lineage-21"
+           clone-depth="1" />
+  <project path="hardware/samsung_slsi/libbt"
+           name="LineageOS/android_hardware_samsung_slsi_libbt"
+           revision="lineage-21"
+           clone-depth="1" />
+  <project path="hardware/samsung_slsi/scsc_wifibt/wifi_hal"
+           name="LineageOS/android_hardware_samsung_slsi_scsc_wifibt_wifi_hal"
+           revision="lineage-21"
+           clone-depth="1" />
+  <project path="hardware/samsung_slsi/scsc_wifibt/wpa_supplicant_lib"
+           name="LineageOS/android_hardware_samsung_slsi_scsc_wifibt_wpa_supplicant_lib"
+           revision="lineage-21"
+           clone-depth="1" />
+  <project path="kernel/samsung/exynos850"
+           name="android_kernel_samsung_exynos850"
+           remote="galaxym12development"
+           revision="android-14.0"
+           clone-depth="1" />
+  <project path="vendor/samsung"
+           name="android_vendor_samsung"
+           remote="galaxym12development"
+           revision="lineage-21"
+           clone-depth="1" />
+  <project path="packages/apps/Ims"
+           name="android_packages_apps_ims"
+           remote="galaxym12development"
+           revision="lineage-21"
+           clone-depth="1" />
+
+  <!-- Trim projects a phone build does not need, to fit the free
+       GitHub Actions runner disk. Documented, conservative list:
+       macOS host prebuilts and Google emulator/car/TV device trees. -->
+  <remove-project name="platform/prebuilts/bazel/darwin-x86_64" />
+  <remove-project name="device/google/cuttlefish" />
+  <remove-project name="device/google/cuttlefish_prebuilts" />
+  <remove-project name="device/google/cuttlefish_vmm" />
+  <remove-project name="device/google/contexthub" />
+  <remove-project name="device/google/vrservices" />
+  <remove-project name="device/google_car" />
+  <remove-project name="LineageOS/android_device_google_atv" />
+</manifest>
