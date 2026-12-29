@@ -3,6 +3,10 @@
 # Usage: build.sh sync | build
 set -euo pipefail
 
+# Surface the exact failing command as a public annotation: job logs
+# need admin rights, annotations do not.
+trap 'rc=$?; echo "::error::build.sh failed (exit $rc) at line $LINENO: $BASH_COMMAND"' ERR
+
 LINEAGE_BRANCH="${LINEAGE_BRANCH:-lineage-21.0}"
 DEVICE="${DEVICE:-m12}"
 WORKSPACE="${GITHUB_WORKSPACE:-$PWD}"
@@ -15,7 +19,16 @@ report_disk() {
 }
 
 sync_sources() {
+  set -x
   report_disk
+  echo "== preflight =="
+  uname -a
+  python3 --version
+  git --version
+  git lfs version || true
+  command -v repo
+  repo --version
+  ls -la "$WORKSPACE" "$WORKSPACE/manifests"
   mkdir -p "$SRC_DIR"
   cd "$SRC_DIR"
   if [ ! -d .repo ]; then
