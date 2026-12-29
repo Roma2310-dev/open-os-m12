@@ -57,12 +57,12 @@
   <!-- Trim projects a phone build does not need, to fit the free
        GitHub Actions runner disk. Documented, conservative list:
        macOS host prebuilts and Google emulator/car/TV device trees. -->
-  <remove-project name="platform/prebuilts/bazel/darwin-x86_64" />
-  <remove-project name="device/google/cuttlefish" />
-  <remove-project name="device/google/cuttlefish_prebuilts" />
-  <remove-project name="device/google/cuttlefish_vmm" />
-  <remove-project name="device/google/contexthub" />
-  <remove-project name="device/google/vrservices" />
-  <remove-project name="device/google_car" />
-  <remove-project name="LineageOS/android_device_google_atv" />
+  <remove-project name="platform/prebuilts/bazel/darwin-x86_64" optional="true" />
+  <remove-project name="device/google/cuttlefish" optional="true" />
+  <remove-project name="device/google/cuttlefish_prebuilts" optional="true" />
+  <remove-project name="device/google/cuttlefish_vmm" optional="true" />
+  <remove-project name="LineageOS/android_device_google_contexthub" optional="true" />
+  <remove-project name="device/google/vrservices" optional="true" />
+  <remove-project name="device/google_car" optional="true" />
+  <remove-project name="LineageOS/android_device_google_atv" optional="true" />
 </manifest>
