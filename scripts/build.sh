@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Cloud build trial: unmodified LineageOS 21 for Galaxy M12 (m12).
 # Usage: build.sh sync | build
-set -euo pipefail
+set -Eeuo pipefail
 
 # Surface the exact failing command as a public annotation: job logs
 # need admin rights, annotations do not.
@@ -29,11 +29,23 @@ sync_sources() {
   command -v repo
   repo --version
   ls -la "$WORKSPACE" "$WORKSPACE/manifests"
+  # Identity and LFS must exist before repo init, regardless of the
+  # workflow step that was supposed to set them.
+  git config --global user.name "open-os-m12 CI"
+  git config --global user.email "ci@localhost"
+  git lfs install --skip-repo || true
   mkdir -p "$SRC_DIR"
   cd "$SRC_DIR"
   if [ ! -d .repo ]; then
-    repo init -u https://github.com/LineageOS/android.git \
-      -b "$LINEAGE_BRANCH" --depth=1 --git-lfs --no-clone-bundle
+    if ! repo init -u https://github.com/LineageOS/android.git \
+        -b "$LINEAGE_BRANCH" --depth=1 --git-lfs --no-clone-bundle \
+        > "$WORKSPACE/repo-init.log" 2>&1; then
+      cat "$WORKSPACE/repo-init.log"
+      tail -c 1500 "$WORKSPACE/repo-init.log" | python3 -c \
+        'import sys; print("::error::repo init failed: " + sys.stdin.read().replace("%","%25").replace("\r","%0D").replace("\n","%0A"))'
+      exit 1
+    fi
+    cat "$WORKSPACE/repo-init.log"
   fi
   mkdir -p .repo/local_manifests
   cp "$WORKSPACE/manifests/m12.xml" .repo/local_manifests/m12.xml
