@@ -196,7 +196,10 @@
   <remove-project name="platform/prebuilts/checkcolor" optional="true" />
   <remove-project name="platform/prebuilts/checkstyle" optional="true" />
   <remove-project name="platform/prebuilts/clang-tools" optional="true" />
-  <remove-project name="platform/prebuilts/cmdline-tools" optional="true" />
+  <!-- platform/prebuilts/cmdline-tools must stay: it defines
+       "lint_api" (verified in its Android.bp), needed by
+       frameworks/base/tools/lint/common AndroidCommonLint;
+       removing it killed run 17 at soong analysis. -->
   <remove-project name="platform/prebuilts/devtools" optional="true" />
   <remove-project name="platform/prebuilts/gcc/linux-x86/host/x86_64-w64-mingw32-4.8" optional="true" />
   <remove-project name="platform/prebuilts/gradle-plugin" optional="true" />
