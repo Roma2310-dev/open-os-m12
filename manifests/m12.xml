@@ -248,7 +248,9 @@
   <remove-project name="platform/tools/external/fat32lib" optional="true" />
   <remove-project name="platform/tools/external_updater" optional="true" />
   <remove-project name="platform/tools/lint_checks" optional="true" />
-  <remove-project name="platform/tools/loganalysis" optional="true" />
+  <!-- platform/tools/loganalysis must stay: tradefederation core
+       depends on it (verified in its Android.bp), and run 15
+       showed platform_testing boottime tests need it too. -->
   <remove-project name="platform/tools/ndkports" optional="true" />
   <remove-project name="platform/tools/netsim" optional="true" />
   <remove-project name="platform/tools/repohooks" optional="true" />
@@ -258,9 +260,11 @@
   <remove-project name="platform/tools/test/mobly_extensions" optional="true" />
   <remove-project name="platform/tools/test/mobly_snippets" optional="true" />
   <remove-project name="platform/tools/test/openhst" optional="true" />
-  <remove-project name="platform/tools/tradefederation" optional="true" />
-  <remove-project name="platform/tools/tradefederation/contrib" optional="true" />
-  <remove-project name="platform/tools/tradefederation/prebuilts" optional="true" />
+  <!-- platform/tools/tradefederation (+contrib/prebuilts) must
+       stay: "tradefed" is needed by host test leaves across the
+       tree (platform_testing examples run 14-15, system/apex/tests
+       apex_targetprep_tests run 16); restoring the family ends
+       leaf-by-leaf deletions. -->
   <remove-project name="platform/tools/treble" optional="true" />
   <remove-project name="platform/tools/trebuchet" optional="true" />
 </manifest>
