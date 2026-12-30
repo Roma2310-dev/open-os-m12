@@ -207,7 +207,10 @@
   <remove-project name="platform/prebuilts/maven_repo/bumptech" optional="true" />
   <remove-project name="platform/prebuilts/qemu-kernel" optional="true" />
   <remove-project name="platform/prebuilts/remoteexecution-client" optional="true" />
-  <remove-project name="platform/prebuilts/sdk" optional="true" />
+  <!-- platform/prebuilts/sdk must stay: sdk_library api modules
+       (e.g. android.test.mock.api.public.latest, needed by
+       frameworks/base/test-mock) are generated from it; removing
+       it killed run 12 at soong analysis. -->
   <remove-project name="platform/prebuilts/vndk/v29" optional="true" />
   <remove-project name="platform/prebuilts/vndk/v30" optional="true" />
   <remove-project name="platform/prebuilts/vndk/v31" optional="true" />
