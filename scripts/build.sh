@@ -19,12 +19,27 @@ try:
     lines = open(sys.argv[1], errors="replace").read().splitlines()
 except OSError:
     lines = []
-hits = [l for l in lines if re.search(r"(^|\s)error:|FAILED:|fatal errors", l)]
+hits = [l.strip() for l in lines if re.search(r"(^|\s)error:|FAILED:|fatal errors", l)]
+# Dedupe by cause: run 9 emitted 14+ identical-cause lines
+# (undefined module "cts_defaults"), flooding the annotation and
+# hiding any distinct error behind them. Show one example per
+# cause with its count instead.
+def cause(l):
+    m = re.search(r'undefined module "([^"]+)"', l)
+    if m: return "undefined:" + m.group(1)
+    m = re.search(r'unrecognized module type "([^"]+)"', l)
+    if m: return "type:" + m.group(1)
+    return re.sub(r"^error: [^:]+:\d+:\d+: ", "error: ", l)[:120]
+groups = {}
+for l in hits:
+    groups.setdefault(cause(l), []).append(l)
 out = []
-for l in hits[:15]:
-    l = l.strip()
+for c, ls in list(groups.items())[:15]:
+    l = ls[0]
     if len(l) > 400:
         l = l[:250] + " ...[truncated]... " + l[-120:]
+    if len(ls) > 1:
+        l += f" (x{len(ls)})"
     out.append(l)
 if not out:
     out = [l.strip()[:400] for l in lines[-10:]]

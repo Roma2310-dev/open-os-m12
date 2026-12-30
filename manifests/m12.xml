@@ -146,7 +146,14 @@
   <remove-project name="kernel/prebuilts/common-modules/virtual-device/mainline/x86-64" optional="true" />
   <remove-project name="kernel/prebuilts/mainline/arm64" optional="true" />
   <remove-project name="kernel/prebuilts/mainline/x86-64" optional="true" />
-  <remove-project name="platform/cts" optional="true" />
+  <!-- Test-definition projects must stay synced even though no test
+       runs: soong analysis parses every Android.bp in the tree, and
+       remaining modules depend on defaults they define. Run 7 proved
+       this for csuite (csuite_test type); run 9 proved it for cts
+       (cts_defaults, depended on by packages/modules/*/tests/cts).
+       Restored together to avoid one failure per project: cts,
+       platform_testing, sdk, test/framework, test/mts,
+       test/suite_harness, test/vts, tools/platform-compat. -->
   <remove-project name="platform/hardware/qcom/bootctrl" optional="true" />
   <remove-project name="platform/hardware/qcom/bt" optional="true" />
   <remove-project name="platform/hardware/qcom/keymaster" optional="true" />
@@ -174,7 +181,6 @@
   <remove-project name="platform/packages/apps/Car/systemlibs" optional="true" />
   <remove-project name="platform/packages/apps/Test/connectivity" optional="true" />
   <remove-project name="platform/packages/apps/TvFeedbackConsent" optional="true" />
-  <remove-project name="platform/platform_testing" optional="true" />
   <remove-project name="platform/prebuilts/abi-dumps/ndk" optional="true" />
   <remove-project name="platform/prebuilts/abi-dumps/platform" optional="true" />
   <remove-project name="platform/prebuilts/abi-dumps/vndk" optional="true" />
@@ -200,7 +206,6 @@
   <remove-project name="platform/prebuilts/vndk/v31" optional="true" />
   <remove-project name="platform/prebuilts/vndk/v32" optional="true" />
   <remove-project name="platform/prebuilts/vndk/v33" optional="true" />
-  <remove-project name="platform/sdk" optional="true" />
   <!-- platform/test/app_compat/csuite must stay: it defines the
        csuite_test soong module type used by art/test and
        frameworks/base flicker tests; removing it killed run 7 at
@@ -208,13 +213,9 @@
   <remove-project name="platform/test/catbox" optional="true" />
   <remove-project name="platform/test/cts-root" optional="true" />
   <remove-project name="platform/test/dittosuite" optional="true" />
-  <remove-project name="platform/test/framework" optional="true" />
   <remove-project name="platform/test/mlts/benchmark" optional="true" />
   <remove-project name="platform/test/mlts/models" optional="true" />
-  <remove-project name="platform/test/mts" optional="true" />
   <remove-project name="platform/test/robolectric-extensions" optional="true" />
-  <remove-project name="platform/test/suite_harness" optional="true" />
-  <remove-project name="platform/test/vts" optional="true" />
   <remove-project name="platform/test/vts-testcase/hal" optional="true" />
   <remove-project name="platform/test/vts-testcase/hal-trace" optional="true" />
   <remove-project name="platform/test/vts-testcase/kernel" optional="true" />
@@ -251,5 +252,4 @@
   <remove-project name="platform/tools/tradefederation/prebuilts" optional="true" />
   <remove-project name="platform/tools/treble" optional="true" />
   <remove-project name="platform/tools/trebuchet" optional="true" />
-  <remove-project name="tools/platform-compat" optional="true" />
 </manifest>
