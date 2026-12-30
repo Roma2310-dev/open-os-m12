@@ -9,8 +9,28 @@ on_err() {
   rc=$?
   echo "::error::build.sh failed (exit $rc) at line $1: $2"
   if [ -f "${GITHUB_WORKSPACE:-$PWD}/build.log" ]; then
-    tail -c 2500 "${GITHUB_WORKSPACE:-$PWD}/build.log" | python3 -c \
-      'import sys; print("::error::build.log tail: " + sys.stdin.read().replace("%","%25").replace("\r","%0D").replace("\n","%0A"))' || true
+    # Extract the actual error lines, not the raw tail: run 8's tail
+    # was flooded by a huge target-cacert-apex-* module list and the
+    # real "error:" line never reached the annotation. Long lines are
+    # truncated in the middle so both ends stay visible.
+    python3 - "${GITHUB_WORKSPACE:-$PWD}/build.log" <<'PYEOF' || true
+import re, sys
+try:
+    lines = open(sys.argv[1], errors="replace").read().splitlines()
+except OSError:
+    lines = []
+hits = [l for l in lines if re.search(r"(^|\s)error:|FAILED:|fatal errors", l)]
+out = []
+for l in hits[:15]:
+    l = l.strip()
+    if len(l) > 400:
+        l = l[:250] + " ...[truncated]... " + l[-120:]
+    out.append(l)
+if not out:
+    out = [l.strip()[:400] for l in lines[-10:]]
+msg = "build.log errors: " + " | ".join(out)
+print("::error::" + msg[:3500].replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A"))
+PYEOF
   fi
   df -h / /mnt 2>/dev/null | tail -n +2 | python3 -c \
     'import sys; print("::error::disk at failure: " + sys.stdin.read().replace("%","%25").replace("\r","%0D").replace("\n","%0A"))' || true
