@@ -158,14 +158,18 @@ build_rom() {
     rm -f platform_testing/tools/automotive/proxy/Android.bp
   fi
 
-  # Same pattern (run 14 sole error): platform_testing's example
-  # stub test depends on "tradefed" from trimmed
-  # platform/tools/tradefederation. It is an example host test;
-  # nothing in a phone build needs it, so drop its Android.bp
-  # instead of restoring the whole tradefederation tree.
-  if [ -f platform_testing/tests/example/stubtest/Android.bp ]; then
-    echo "== dropping platform_testing stubtest example Android.bp =="
-    rm -f platform_testing/tests/example/stubtest/Android.bp
+  # Same pattern, wider (runs 14-15): platform_testing test leaves
+  # depend on trimmed host test infra ("tradefed" from
+  # platform/tools/tradefederation, "loganalysis" from
+  # platform/tools/loganalysis). platform_testing is synced only
+  # for its defaults definitions (libraries/); its tests/ subtree
+  # is host/device test cases a phone build does not need, so drop
+  # every Android.bp under platform_testing/tests instead of
+  # restoring the whole tradefederation tree or fixing leaves one
+  # run at a time.
+  if [ -d platform_testing/tests ]; then
+    echo "== dropping platform_testing/tests Android.bp files =="
+    find platform_testing/tests -name Android.bp -delete
   fi
 
   ls -la build/envsetup.sh build/make/core/envsetup.mk
