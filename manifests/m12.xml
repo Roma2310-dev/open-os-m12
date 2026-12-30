@@ -152,8 +152,14 @@
        this for csuite (csuite_test type); run 9 proved it for cts
        (cts_defaults, depended on by packages/modules/*/tests/cts).
        Restored together to avoid one failure per project: cts,
-       platform_testing, sdk, test/framework, test/mts,
-       test/suite_harness, test/vts, tools/platform-compat. -->
+       sdk, test/framework, test/mts, test/suite_harness,
+       test/vts, tools/platform-compat. platform_testing was
+       restored too but run 10 proved that wrong: its
+       automotive_vsock_proxy depends on cuttlefish_base from
+       the trimmed device/google/cuttlefish, and nothing in the
+       remaining tree needs platform_testing (run 9 analysis
+       reported no such dependency), so it stays removed. -->
+  <remove-project name="platform/platform_testing" optional="true" />
   <remove-project name="platform/hardware/qcom/bootctrl" optional="true" />
   <remove-project name="platform/hardware/qcom/bt" optional="true" />
   <remove-project name="platform/hardware/qcom/keymaster" optional="true" />
