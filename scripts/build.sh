@@ -18,8 +18,28 @@ report_disk() {
   free -h || true
 }
 
+free_runner_disk() {
+  # Run 4 filled the runner disk during sync (No space left on device).
+  # The workflow swapfile eats up to 12G of the same disk: disk space
+  # is the binding constraint, not RAM, so drop it. Then remove the
+  # large preinstalled toolchains this build never uses.
+  sudo swapoff /mnt/swapfile 2>/dev/null || true
+  sudo rm -f /mnt/swapfile || true
+  sudo rm -rf /opt/hostedtoolcache /opt/az /usr/local/.ghcup \
+    /home/runner/.rustup /home/runner/.cargo \
+    /usr/lib/google-cloud-sdk /usr/local/share/chromium \
+    /opt/google /usr/share/gradle* /usr/local/gradle* \
+    /usr/local/lib/android /usr/share/dotnet /opt/ghc \
+    /usr/local/share/boost /opt/microsoft /usr/share/swift \
+    /usr/local/share/powershell /usr/local/share/miniconda \
+    /usr/local/lib/node_modules || true
+  sudo docker image prune --all --force >/dev/null 2>&1 || true
+  sudo apt-get clean || true
+}
+
 sync_sources() {
   set -x
+  free_runner_disk
   report_disk
   echo "== preflight =="
   uname -a
@@ -71,7 +91,8 @@ build_rom() {
 
   export USE_CCACHE=1
   export CCACHE_DIR="${CCACHE_DIR:-$WORKSPACE/.ccache}"
-  export CCACHE_MAXSIZE="${CCACHE_MAXSIZE:-5G}"
+  # Cap ccache small: disk, not RAM, is the binding constraint.
+  export CCACHE_MAXSIZE="2G"
   if command -v ccache >/dev/null 2>&1; then
     export CCACHE_EXEC="$(command -v ccache)"
     ccache -M "$CCACHE_MAXSIZE" || true
