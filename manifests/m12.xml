@@ -201,7 +201,10 @@
   <remove-project name="platform/prebuilts/vndk/v32" optional="true" />
   <remove-project name="platform/prebuilts/vndk/v33" optional="true" />
   <remove-project name="platform/sdk" optional="true" />
-  <remove-project name="platform/test/app_compat/csuite" optional="true" />
+  <!-- platform/test/app_compat/csuite must stay: it defines the
+       csuite_test soong module type used by art/test and
+       frameworks/base flicker tests; removing it killed run 7 at
+       soong bootstrap ("unrecognized module type csuite_test"). -->
   <remove-project name="platform/test/catbox" optional="true" />
   <remove-project name="platform/test/cts-root" optional="true" />
   <remove-project name="platform/test/dittosuite" optional="true" />
