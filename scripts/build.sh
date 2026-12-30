@@ -5,7 +5,17 @@ set -Eeuo pipefail
 
 # Surface the exact failing command as a public annotation: job logs
 # need admin rights, annotations do not.
-trap 'rc=$?; echo "::error::build.sh failed (exit $rc) at line $LINENO: $BASH_COMMAND"' ERR
+on_err() {
+  rc=$?
+  echo "::error::build.sh failed (exit $rc) at line $1: $2"
+  if [ -f "${GITHUB_WORKSPACE:-$PWD}/build.log" ]; then
+    tail -c 2500 "${GITHUB_WORKSPACE:-$PWD}/build.log" | python3 -c \
+      'import sys; print("::error::build.log tail: " + sys.stdin.read().replace("%","%25").replace("\r","%0D").replace("\n","%0A"))' || true
+  fi
+  df -h / /mnt 2>/dev/null | tail -n +2 | python3 -c \
+    'import sys; print("::error::disk at failure: " + sys.stdin.read().replace("%","%25").replace("\r","%0D").replace("\n","%0A"))' || true
+}
+trap 'on_err $LINENO "$BASH_COMMAND"' ERR
 
 LINEAGE_BRANCH="${LINEAGE_BRANCH:-lineage-21.0}"
 DEVICE="${DEVICE:-m12}"
@@ -102,9 +112,14 @@ build_rom() {
   export ANDROID_JAVA_HOME="${ANDROID_JAVA_HOME:-}"
   unset ANDROID_JAVA_HOME
 
+  ls -la build/envsetup.sh build/make/core/envsetup.mk
+  # envsetup.sh is not nounset-safe: with set -u its _gettop_once
+  # dies on unbound $TOP (run 5 build step, 9 seconds).
+  set +u
   # shellcheck disable=SC1091
   source build/envsetup.sh
   lunch "lineage_${DEVICE}-userdebug"
+  set -u
   report_disk
   mka bacon -j"$(nproc)"
   report_disk
