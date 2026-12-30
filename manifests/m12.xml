@@ -211,11 +211,12 @@
        (e.g. android.test.mock.api.public.latest, needed by
        frameworks/base/test-mock) are generated from it; removing
        it killed run 12 at soong analysis. -->
-  <remove-project name="platform/prebuilts/vndk/v29" optional="true" />
-  <remove-project name="platform/prebuilts/vndk/v30" optional="true" />
-  <remove-project name="platform/prebuilts/vndk/v31" optional="true" />
-  <remove-project name="platform/prebuilts/vndk/v32" optional="true" />
-  <remove-project name="platform/prebuilts/vndk/v33" optional="true" />
+  <!-- platform/prebuilts/vndk/v29-v33 must stay: packages/modules/
+       vndk/apex defines com.android.vndk.v29-v33, which depend on
+       vndkcore/vndksp/vndkprivate/vndkproduct/llndk.libraries.<v>.txt
+       modules defined in prebuilts/vndk/v<v>/Android.bp (verified
+       v30 in AOSP source); removing them killed run 13 at soong
+       analysis. v34 was never removed. -->
   <!-- platform/test/app_compat/csuite must stay: it defines the
        csuite_test soong module type used by art/test and
        frameworks/base flicker tests; removing it killed run 7 at
