@@ -158,6 +158,16 @@ build_rom() {
     rm -f platform_testing/tools/automotive/proxy/Android.bp
   fi
 
+  # Same pattern (run 14 sole error): platform_testing's example
+  # stub test depends on "tradefed" from trimmed
+  # platform/tools/tradefederation. It is an example host test;
+  # nothing in a phone build needs it, so drop its Android.bp
+  # instead of restoring the whole tradefederation tree.
+  if [ -f platform_testing/tests/example/stubtest/Android.bp ]; then
+    echo "== dropping platform_testing stubtest example Android.bp =="
+    rm -f platform_testing/tests/example/stubtest/Android.bp
+  fi
+
   ls -la build/envsetup.sh build/make/core/envsetup.mk
   # envsetup.sh is not nounset-safe: with set -u its _gettop_once
   # dies on unbound $TOP (run 5 build step, 9 seconds).
