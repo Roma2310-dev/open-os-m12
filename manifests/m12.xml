@@ -201,7 +201,10 @@
        frameworks/base/tools/lint/common AndroidCommonLint;
        removing it killed run 17 at soong analysis. -->
   <remove-project name="platform/prebuilts/devtools" optional="true" />
-  <remove-project name="platform/prebuilts/gcc/linux-x86/host/x86_64-w64-mingw32-4.8" optional="true" />
+  <!-- platform/prebuilts/gcc/.../x86_64-w64-mingw32-4.8 must
+       stay: it defines "libwinpthread" (verified in its
+       Android.bp), needed by system/core/fs_mgr
+       libstorage_literals_headers; removing it killed run 18. -->
   <remove-project name="platform/prebuilts/gradle-plugin" optional="true" />
   <remove-project name="platform/prebuilts/jdk/jdk11" optional="true" />
   <remove-project name="platform/prebuilts/jdk/jdk8" optional="true" />
@@ -241,7 +244,10 @@
   <remove-project name="platform/tools/acloud" optional="true" />
   <remove-project name="platform/tools/apifinder" optional="true" />
   <remove-project name="platform/tools/apkzlib" optional="true" />
-  <remove-project name="platform/tools/asuite" optional="true" />
+  <!-- platform/tools/asuite must stay: it defines
+       "asuite_proto_java" (verified in its Android.bp), needed
+       by tools/tradefederation/core/clearcut_client; removing
+       it killed run 18. -->
   <remove-project name="platform/tools/carrier_settings" optional="true" />
   <remove-project name="platform/tools/content_addressed_storage/prebuilts" optional="true" />
   <remove-project name="platform/tools/currysrc" optional="true" />
