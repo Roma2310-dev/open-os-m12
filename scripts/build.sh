@@ -118,7 +118,11 @@ build_rom() {
   set +u
   # shellcheck disable=SC1091
   source build/envsetup.sh
-  lunch "lineage_${DEVICE}-userdebug"
+  # LineageOS 21 (Android 14) requires <product>-<release>-<variant>;
+  # run 6 died here: "Invalid lunch combo: lineage_m12-userdebug".
+  # The only release config on lineage-21.0 is ap2a (verified in
+  # LineageOS/android_build_release@lineage-21.0 release_config_map.mk).
+  lunch "lineage_${DEVICE}-ap2a-userdebug"
   set -u
   report_disk
   mka bacon -j"$(nproc)"
