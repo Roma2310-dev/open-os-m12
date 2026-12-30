@@ -153,13 +153,14 @@
        (cts_defaults, depended on by packages/modules/*/tests/cts).
        Restored together to avoid one failure per project: cts,
        sdk, test/framework, test/mts, test/suite_harness,
-       test/vts, tools/platform-compat. platform_testing was
-       restored too but run 10 proved that wrong: its
-       automotive_vsock_proxy depends on cuttlefish_base from
-       the trimmed device/google/cuttlefish, and nothing in the
-       remaining tree needs platform_testing (run 9 analysis
-       reported no such dependency), so it stays removed. -->
-  <remove-project name="platform/platform_testing" optional="true" />
+       test/vts, tools/platform-compat, platform_testing.
+       platform_testing must stay: run 11 (without it) failed on
+       undefined sts_defaults, rdroidtest.defaults and
+       tradefed_errorprone_defaults, all defined there; run 10
+       (with it) showed none of those. Its sole problem is
+       tools/automotive/proxy depending on cuttlefish_base from
+       the trimmed device/google/cuttlefish, handled in
+       scripts/build.sh by dropping that one Android.bp. -->
   <remove-project name="platform/hardware/qcom/bootctrl" optional="true" />
   <remove-project name="platform/hardware/qcom/bt" optional="true" />
   <remove-project name="platform/hardware/qcom/keymaster" optional="true" />

@@ -147,6 +147,17 @@ build_rom() {
   export ANDROID_JAVA_HOME="${ANDROID_JAVA_HOME:-}"
   unset ANDROID_JAVA_HOME
 
+  # platform_testing must stay synced (run 11: sts_defaults,
+  # rdroidtest.defaults and tradefed_errorprone_defaults are defined
+  # there), but its automotive vsock proxy depends on cuttlefish_base
+  # from the trimmed device/google/cuttlefish (run 10 sole error).
+  # Drop that one test-tool Android.bp so soong analysis passes;
+  # nothing in a phone build needs it.
+  if [ -f platform_testing/tools/automotive/proxy/Android.bp ]; then
+    echo "== dropping platform_testing automotive proxy Android.bp =="
+    rm -f platform_testing/tools/automotive/proxy/Android.bp
+  fi
+
   ls -la build/envsetup.sh build/make/core/envsetup.mk
   # envsetup.sh is not nounset-safe: with set -u its _gettop_once
   # dies on unbound $TOP (run 5 build step, 9 seconds).
